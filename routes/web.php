@@ -7,7 +7,7 @@ use App\Http\Controllers\OrganizerDashboardController;
 use App\Http\Controllers\ProfileController;
 
 use App\Http\Controllers\OrganizerRequestController;
-
+use App\Http\Controllers\AdminDashboardController;
 
 Route::get('/', function () {
     return view('home');
@@ -163,6 +163,35 @@ Route::post('/seat/book/{seatId}',
 
 Route::post('/events/store',
 [EventController::class, 'store']);
+
+
+//admin dashboard route
+
+Route::get('/admin/dashboard',
+[AdminDashboardController::class, 'index']
+)->name('admin.dashboard');
+
+Route::get('/admin/approve/{id}',
+[AdminDashboardController::class, 'approve']);
+
+Route::get('/admin/reject/{id}',
+[AdminDashboardController::class, 'reject']);
+
+Route::delete('/admin/users/delete/{id}',
+[AdminDashboardController::class, 'deleteUser']
+)->name('admin.delete.user');
+
+Route::delete('/admin/events/delete/{id}',
+[AdminDashboardController::class, 'deleteEvent']
+)->name('admin.delete.event');
+
+Route::get('/admin/events/close/{id}',
+[AdminDashboardController::class, 'closeBooking']
+)->name('admin.close.booking');
+
+Route::get('/admin/events/open/{id}',
+[AdminDashboardController::class, 'openBooking']
+)->name('admin.open.booking');
 
 
 require __DIR__.'/auth.php';
